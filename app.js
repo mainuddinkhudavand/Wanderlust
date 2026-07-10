@@ -84,6 +84,20 @@ app.use((req, res, next ) => {
   next();
 });
 
+// Database connectivity check middleware
+app.use((req, res, next) => {
+  const whitelist = ["/", "/privacy", "/terms"];
+  if (whitelist.includes(req.path) || req.path.startsWith("/css") || req.path.startsWith("/js") || req.path.startsWith("/uploads")) {
+    return next();
+  }
+  
+  const mongoose = require("mongoose");
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).render("db_offline.ejs");
+  }
+  next();
+});
+
 /*app.get("/demouser", async (req,res) => {
   let fakeUser = new User({
     email: "student@gmail.com",

@@ -1,0 +1,34 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row mt-5 justify-content-center">
+  <div class="col-md-8">
+    <div class="card p-5 shadow-sm border-0 text-center" style="border-radius: 1.5rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);">
+      <div class="mb-4" style="font-size: 4rem; color: #fe424d;">
+        <i class="fa-solid fa-database-slash fa-bounce"></i>
+      </div>
+      <h1 class="mb-3" style="font-weight: 700; color: #333333;">Database Connection Offline</h1>
+      <p class="text-muted fs-5 mb-4">We couldn't establish a connection to your MongoDB database. As a result, listings search and management features are temporarily unavailable.</p>
+
+      <div class="text-start p-4 mb-4 bg-light" style="border-radius: 1rem; border-left: 5px solid #fe424d;">
+        <h5 class="mb-3" style="font-weight: 600;"><i class="fa-solid fa-wrench me-2"></i>How to fix this:</h5>
+        <ol class="mb-0">
+          <li class="mb-2"><strong>Option A: Start local MongoDB</strong>
+            <br><span class="text-muted">Ensure your local MongoDB community server is installed and running on port 27017. You can check this by running `mongod` or starting the service in Windows Services.</span>
+          </li>
+          <li class="mb-2"><strong>Option B: Configure MongoDB Atlas (Cloud)</strong>
+            <br><span class="text-muted">Create a <code>.env</code> file in the root of the project and define your <code>ATLASDB_URL</code> variable:</span>
+            <pre class="bg-dark text-white p-2 mt-2" style="border-radius: 5px; font-size: 0.85rem;">ATLASDB_URL=mongodb+srv://&lt;username&gt;:&lt;password&gt;@cluster0.example.mongodb.net/wanderlust?retryWrites=true&amp;w=majority</pre>
+          </li>
+          <li><strong>Seed the database (If empty):</strong>
+            <br><span class="text-muted">Once your database is online, populate it with mock data by running:</span>
+            <code class="bg-dark text-white px-2 py-1 d-inline-block mt-2" style="border-radius: 5px;">node init/index.js</code>
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <a href="/" class="btn btn-dark px-4 py-2 me-2" style="border-radius: 25px; background-color: #333333; border: none;">Back to Home</a>
+        <a href="" onclick="window.location.reload(); return false;" class="btn btn-dark px-4 py-2" style="border-radius: 25px; background-color: #fe424d; border: none;"><i class="fa-solid fa-rotate me-2"></i>Retry Connection</a>
+      </div>
+    </div>
+  </div>
+</div>
