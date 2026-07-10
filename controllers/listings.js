@@ -1,8 +1,28 @@
-const { query } = require("express");
 const Listing = require("../models/listing");
-const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
-const mapToken = process.env.MAP_TOKEN;
-const geocodingClient = mbxGeocoding({ accessToken: mapToken });
+
+async function geocodeNominatim(locationQuery) {
+  try {
+    const response = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(locationQuery)}&format=json&limit=1`, {
+      headers: {
+        'User-Agent': 'WanderlustApp/1.0'
+      }
+    });
+    const data = await response.json();
+    if (data && data.length > 0) {
+      return {
+        type: "Point",
+        coordinates: [parseFloat(data[0].lon), parseFloat(data[0].lat)]
+      };
+    }
+  } catch (err) {
+    console.error("Geocoding failed, using fallback:", err);
+  }
+  return {
+    type: "Point",
+    coordinates: [77.2090, 28.6139] // Fallback New Delhi
+  };
+}
+
 
 module.exports.index = async (req, res) => {
   const allListings = await Listing.find({});
@@ -32,12 +52,7 @@ module.exports.showListing = async (req, res) => {
 };
 
 module.exports.createListing = async (req, res, next) => {
-  let response = await geocodingClient
-  .forwardGeocode({
-    query: req.body.listing.location,
-    limit: 1,
-  })
-  .send();
+  const geometry = await geocodeNominatim(req.body.listing.location);
 
   let url = req.file.path;
   let filename = req.file.filename;
@@ -45,7 +60,7 @@ module.exports.createListing = async (req, res, next) => {
   newListing.owner = req.user._id;
   newListing.image = { url, filename };
 
-  newListing.geometry = response.body.features[0].geometry;
+  newListing.geometry = geometry;
 
   let savedListing = await newListing.save(); 
   console.log(savedListing);
