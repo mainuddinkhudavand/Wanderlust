@@ -25,7 +25,19 @@ async function geocodeNominatim(locationQuery) {
 
 
 module.exports.index = async (req, res) => {
-  const allListings = await Listing.find({});
+  const { search } = req.query;
+  let filter = {};
+  if (search && search.trim() !== "") {
+    const regex = new RegExp(search.trim(), "i");
+    filter = {
+      $or: [
+        { title: regex },
+        { location: regex },
+        { country: regex }
+      ]
+    };
+  }
+  const allListings = await Listing.find(filter);
   res.render("listings/index.ejs", { allListings });
 };
 
