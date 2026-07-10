@@ -25,7 +25,7 @@ module.exports.showListing = async (req, res) => {
   .populate("owner");
   if(!listing) {
     req.flash("error", "Listing you requested for does not exist!");
-    res.redirect("/listings");
+    return res.redirect("/listings");
   }
   console.log(listing);
   res.render("listings/show.ejs", { listing });
@@ -56,13 +56,15 @@ module.exports.createListing = async (req, res, next) => {
 module.exports.renderEditForm = async (req, res) => {
   let { id } = req.params;
   const listing = await Listing.findById(id);
-   if(!listing) {
+  if(!listing) {
     req.flash("error", "Listing you requested for does not exist!");
-    res.redirect("/listings");
+    return res.redirect("/listings");
   }
 
-  let originalImageUrl = listing.image.url;
-  originalImageUrl = originalImageUrl.replace("/upload","/upload/w_250");;
+  let originalImageUrl = listing.image ? listing.image.url : "";
+  if (originalImageUrl && originalImageUrl.includes("/upload")) {
+    originalImageUrl = originalImageUrl.replace("/upload","/upload/w_250");
+  }
   res.render("listings/edit.ejs", { listing, originalImageUrl });
 };
 
