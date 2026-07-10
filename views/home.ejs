@@ -1,6 +1,6 @@
 <% layout("/layouts/boilerplate") %>
 
-<!-- Styles specific to the 3D home page -->
+<!-- Styles specific to the extended 3D home page -->
 <style>
   body {
     background-color: #0b0c10 !important;
@@ -18,17 +18,23 @@
     pointer-events: none;
   }
 
-  /* Overlay container to hold text and cards */
-  .hero-overlay {
+  /* Main overlay structure */
+  .homepage-container {
     position: relative;
     z-index: 1;
     color: #ffffff;
+    padding-bottom: 5rem;
+  }
+
+  /* Hero Section */
+  .hero-section {
     min-height: calc(100vh - 5rem);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 3rem 1rem;
+    text-align: center;
   }
 
   /* Glassmorphism card for hero text */
@@ -38,23 +44,22 @@
     -webkit-backdrop-filter: blur(12px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 2rem;
-    padding: 3rem;
+    padding: 3.5rem;
     max-width: 800px;
     width: 100%;
-    text-align: center;
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
     transform: translateY(0);
     transition: transform 0.5s ease, box-shadow 0.5s ease;
   }
   
   .glass-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 40px 0 rgba(254, 66, 77, 0.2);
+    box-shadow: 0 12px 40px 0 rgba(254, 66, 77, 0.25);
   }
 
   .hero-title {
-    font-size: 3.5rem;
+    font-size: 3.8rem;
     font-weight: 800;
     background: linear-gradient(45deg, #ffffff, #fe424d, #ff8b94);
     background-size: 200% auto;
@@ -72,9 +77,10 @@
   }
 
   .hero-tagline {
-    font-size: 1.2rem;
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 2rem;
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
   }
 
   /* 3D Button style */
@@ -82,10 +88,10 @@
     background: linear-gradient(135deg, #fe424d 0%, #d82c36 100%);
     color: #ffffff !important;
     font-weight: 600;
-    padding: 0.8rem 2.5rem;
+    padding: 0.9rem 3rem;
     border-radius: 50px;
     border: none;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     box-shadow: 0 4px 15px rgba(254, 66, 77, 0.4);
     text-decoration: none;
     display: inline-block;
@@ -115,22 +121,117 @@
     left: 125%;
   }
 
-  /* Grid of 3D tilt cards */
+  /* Home search box styling */
+  .home-search {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 550px;
+    margin: 2rem auto 0 auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  .home-search input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 100%;
+    font-size: 1.05rem;
+  }
+
+  .home-search input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .home-search button {
+    background: #fe424d;
+    border: none;
+    outline: none;
+    border-radius: 50px;
+    padding: 0.6rem 2rem;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+  }
+
+  .home-search button:hover {
+    background: #e3303b;
+    transform: scale(1.03);
+  }
+
+  /* Statistics Section */
+  .stats-section {
+    padding: 5rem 1rem;
+    background: rgba(11, 12, 16, 0.85);
+    backdrop-filter: blur(5px);
+  }
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(254, 66, 77, 0.2);
+  }
+
+  .stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fe424d;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+  }
+
+  /* Features Grid Section */
+  .features-section {
+    padding: 6rem 1rem;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 4rem;
+  }
+
   .tilt-cards-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
-    max-width: 1000px;
+    max-width: 1100px;
     width: 100%;
-    margin-top: 2rem;
+    margin: 0 auto;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 992px) {
     .tilt-cards-grid {
       grid-template-columns: 1fr;
-    }
-    .hero-title {
-      font-size: 2.5rem;
+      max-width: 500px;
     }
   }
 
@@ -139,7 +240,7 @@
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 1.5rem;
-    padding: 2rem;
+    padding: 2.5rem 2rem;
     text-align: center;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     cursor: pointer;
@@ -154,107 +255,234 @@
   }
 
   .tilt-card-icon {
-    font-size: 2.5rem;
+    font-size: 2.8rem;
     color: #fe424d;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
     transform: translateZ(50px);
     transition: transform 0.3s ease;
   }
 
   .tilt-card-title {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     font-weight: 700;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
     transform: translateZ(30px);
     transition: transform 0.3s ease;
   }
 
   .tilt-card-desc {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: rgba(255, 255, 255, 0.6);
+    line-height: 1.5;
     transform: translateZ(20px);
     transition: transform 0.3s ease;
   }
 
-  /* Home search box styling */
-  .home-search {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 50px;
-    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  /* Value Prop Section */
+  .values-section {
+    padding: 6rem 1rem;
+    background: rgba(255, 255, 255, 0.01);
+  }
+
+  .value-row {
     display: flex;
     align-items: center;
-    width: 100%;
-    max-width: 500px;
-    margin: 1.5rem auto 0 auto;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    max-width: 1000px;
+    margin: 0 auto 4rem auto;
+    text-align: left;
   }
 
-  .home-search input {
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    width: 100%;
-    font-size: 1rem;
+  .value-row:nth-child(even) {
+    flex-direction: row-reverse;
   }
 
-  .home-search input::placeholder {
+  .value-content {
+    flex: 1;
+    padding: 2rem;
+  }
+
+  .value-visual {
+    flex: 1;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .value-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .value-desc {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.6;
+  }
+
+  .glowing-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254,66,77,0.4) 0%, rgba(254,66,77,0) 70%);
+    animation: glow-pulse 4s infinite alternate;
+  }
+
+  @keyframes glow-pulse {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    100% { transform: scale(1.1); opacity: 1; }
+  }
+
+  @media (max-width: 768px) {
+    .value-row, .value-row:nth-child(even) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  /* Testimonials Section */
+  .testimonials-section {
+    padding: 6rem 1rem;
+    text-align: center;
+  }
+
+  .testimonial-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .testimonial-text {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    font-weight: 700;
+    color: #fe424d;
+  }
+
+  .testimonial-title {
+    font-size: 0.9rem;
     color: rgba(255, 255, 255, 0.5);
-  }
-
-  .home-search button {
-    background: #fe424d;
-    border: none;
-    outline: none;
-    border-radius: 50px;
-    padding: 0.5rem 1.5rem;
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s;
-  }
-
-  .home-search button:hover {
-    background: #e3303b;
-    transform: scale(1.03);
   }
 </style>
 
 <div id="canvas-container"></div>
 
-<div class="hero-overlay">
-  <div class="glass-card">
-    <h1 class="hero-title">Wanderlust 3D</h1>
-    <p class="hero-tagline">Step into a new dimension of travel. Discover, review, and stay in unique cabins, beachfronts, villas, and castles around the globe.</p>
-    
-    <a href="/listings" class="btn-3d">Explore Stays</a>
-    
-    <form class="home-search" action="/listings" method="GET">
-      <input type="text" placeholder="Where do you want to go?" name="search">
-      <button type="submit">Search</button>
-    </form>
-  </div>
+<div class="homepage-container">
+  
+  <!-- 1. Hero Section -->
+  <section class="hero-section">
+    <div class="glass-card">
+      <h1 class="hero-title">Wanderlust 3D</h1>
+      <p class="hero-tagline">Step into a new dimension of travel. Discover, review, and stay in unique cabins, beachfronts, villas, and castles around the globe.</p>
+      
+      <a href="/listings" class="btn-3d">Explore Stays</a>
+      
+      <form class="home-search" action="/listings" method="GET">
+        <input type="text" placeholder="Where do you want to go?" name="search">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </section>
 
-  <div class="tilt-cards-grid">
-    <div class="tilt-card" onclick="window.location.href='/listings?category=Amazing Pools'">
-      <div class="tilt-card-icon"><i class="fa-solid fa-person-swimming"></i></div>
-      <div class="tilt-card-title">Ocean Escapes</div>
-      <div class="tilt-card-desc">Breathe in the ocean breeze and relax by premium beachfront pools.</div>
+  <!-- 2. Statistics Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-number">150K+</div>
+            <div class="stat-label">Happy Travelers</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-number">12K+</div>
+            <div class="stat-label">Unique Properties</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Destinations Listed</div>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- 3. Features Section (Tilt Cards) -->
+  <section class="features-section">
+    <h2 class="section-title">Explore Categories</h2>
+    <p class="section-subtitle">Discover listings tailored exactly to your preferred style of escape</p>
     
-    <div class="tilt-card" onclick="window.location.href='/listings?category=Mountains'">
-      <div class="tilt-card-icon"><i class="fa-solid fa-mountain"></i></div>
-      <div class="tilt-card-title">Peak Retreats</div>
-      <div class="tilt-card-desc">Elevate your perspective in cozy cabins nestled high in the mountains.</div>
+    <div class="tilt-cards-grid">
+      <div class="tilt-card" onclick="window.location.href='/listings?category=Amazing Pools'">
+        <div class="tilt-card-icon"><i class="fa-solid fa-person-swimming"></i></div>
+        <div class="tilt-card-title">Ocean Escapes</div>
+        <div class="tilt-card-desc">Breathe in the ocean breeze and relax by premium beachfront pools.</div>
+      </div>
+      
+      <div class="tilt-card" onclick="window.location.href='/listings?category=Mountains'">
+        <div class="tilt-card-icon"><i class="fa-solid fa-mountain"></i></div>
+        <div class="tilt-card-title">Peak Retreats</div>
+        <div class="tilt-card-desc">Elevate your perspective in cozy cabins nestled high in the mountains.</div>
+      </div>
+      
+      <div class="tilt-card" onclick="window.location.href='/listings?category=Castles'">
+        <div class="tilt-card-icon"><i class="fa-brands fa-fort-awesome"></i></div>
+        <div class="tilt-card-title">Heritage Castles</div>
+        <div class="tilt-card-desc">Live like royalty in centuries-old castles loaded with history.</div>
+      </div>
     </div>
-    
-    <div class="tilt-card" onclick="window.location.href='/listings?category=Castles'">
-      <div class="tilt-card-icon"><i class="fa-brands fa-fort-awesome"></i></div>
-      <div class="tilt-card-title">Heritage Castles</div>
-      <div class="tilt-card-desc">Live like royalty in centuries-old castles loaded with history.</div>
+  </section>
+
+  <!-- 4. Value Propositions (Alternating Rows) -->
+  <section class="values-section">
+    <div class="container">
+      <div class="value-row">
+        <div class="value-content">
+          <h3 class="value-title">Leaflet Interactive Maps</h3>
+          <p class="value-desc">Wanderlust has fully migrated to Leaflet maps to offer a fluid, token-free, and high-performance interactive experience. Pinpoint listings directly and see exactly where you'll be staying with real OpenStreetMap details.</p>
+        </div>
+        <div class="value-visual">
+          <div class="glowing-circle" style="background: radial-gradient(circle, rgba(0, 150, 255, 0.3) 0%, rgba(0, 150, 255, 0) 70%);"></div>
+        </div>
+      </div>
+      
+      <div class="value-row">
+        <div class="value-content">
+          <h3 class="value-title">Dynamic 3D Architecture</h3>
+          <p class="value-desc">Our space-themed landing page is driven by a live-calculating Three.js particle system. As you move your mouse, the constellation map and digital globe drift responsively, matching your perspective in real-time.</p>
+        </div>
+        <div class="value-visual">
+          <div class="glowing-circle"></div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- 5. Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <h2 class="section-title mb-5">What Explorers Say</h2>
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Booking our mountain retreat on Wanderlust was seamless. The interface is incredibly fast, the mapping details are spot-on, and the stays are truly unique compared to standard booking sites."</p>
+        <div class="testimonial-author">Sarah Jenkins</div>
+        <div class="testimonial-title">Adventure Blogger</div>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <!-- Three.js Library -->
@@ -376,18 +604,19 @@
   cards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left; // x coordinate within element
-      const y = e.clientY - rect.top;  // y coordinate within element
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
       
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
       
-      // Calculate rotation angles based on cursor offset from center
-      const rotateX = ((centerY - y) / centerY) * 12; // Max rotation 12deg
+      const rotateX = ((centerY - y) / centerY) * 12;
       const rotateY = ((x - centerX) / centerX) * 12;
       
       card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
     });
+    
+    card.style.transition = 'transform 0.1s ease, background 0.3s ease, border-color 0.3s ease';
     
     card.addEventListener('mouseleave', () => {
       card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
