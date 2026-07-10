@@ -26,4 +26,8 @@ router
 
 router.get("/logout", userController.logout);
 
+router.get("/privacy", (req, res) => {
+    res.render("users/privacy.ejs");
+});
+
 module.exports = router;
