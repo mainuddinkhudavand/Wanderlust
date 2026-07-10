@@ -17,7 +17,7 @@
 
   /* Premium Search Hero Section */
   .hero-section {
-    min-height: 80vh;
+    min-height: 85vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -49,22 +49,22 @@
   }
 
   .hero-title {
-    font-size: 4.2rem;
+    font-size: 4.4rem;
     font-weight: 800;
     line-height: 1.15;
     margin-bottom: 1.5rem;
     background: linear-gradient(135deg, #ffffff 30%, #e2e8f0 70%, #8b5cf6 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    letter-spacing: -1px;
+    letter-spacing: -1.5px;
   }
 
   .hero-tagline {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     color: #94a3b8;
-    margin-bottom: 3rem;
+    margin-bottom: 3.5rem;
     line-height: 1.7;
-    max-width: 700px;
+    max-width: 750px;
     margin-left: auto;
     margin-right: auto;
   }
@@ -124,11 +124,11 @@
   /* Section Title styling */
   .section-header {
     text-align: center;
-    margin-bottom: 4rem;
+    margin-bottom: 5rem;
   }
 
   .section-title {
-    font-size: 2.6rem;
+    font-size: 2.8rem;
     font-weight: 800;
     letter-spacing: -0.5px;
     margin-bottom: 0.75rem;
@@ -143,76 +143,117 @@
   }
 
   .section-subtitle {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     color: #94a3b8;
     max-width: 600px;
     margin: 0 auto;
   }
 
-  /* Categories Grid */
+  /* Categories Grid with Custom Images */
   .category-container {
     padding: 5rem 0;
   }
 
   .category-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 1.5rem;
   }
 
   .category-card {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 1.5rem;
-    padding: 2.5rem 1.75rem;
-    text-align: center;
+    border-radius: 2rem;
+    overflow: hidden;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     display: flex;
     flex-direction: column;
-    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   }
 
   .category-card:hover {
-    transform: translateY(-6px);
-    background: rgba(255, 255, 255, 0.04);
+    transform: translateY(-8px);
     border-color: rgba(139, 92, 246, 0.3);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+  }
+
+  .category-image-wrapper {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .category-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .category-card:hover .category-img {
+    transform: scale(1.08);
+  }
+
+  .category-img-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(15, 17, 21, 0.1) 0%, rgba(15, 17, 21, 0.6) 100%);
   }
 
   .category-icon-box {
-    width: 60px;
-    height: 60px;
-    border-radius: 1rem;
-    background: rgba(139, 92, 246, 0.08);
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.85);
+    backdrop-filter: blur(5px);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #8b5cf6;
-    font-size: 1.75rem;
-    margin-bottom: 1.5rem;
+    color: #ffffff;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     transition: all 0.3s ease;
   }
 
   .category-card:hover .category-icon-box {
     background: #8b5cf6;
-    color: #ffffff;
-    transform: scale(1.05);
+    transform: scale(1.1);
+  }
+
+  .category-info {
+    padding: 1.75rem 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
   }
 
   .category-title {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
+    color: #ffffff;
+    transition: color 0.3s ease;
+  }
+
+  .category-card:hover .category-title {
+    color: #8b5cf6;
   }
 
   .category-desc {
-    font-size: 0.9rem;
-    color: #64748b;
+    font-size: 0.95rem;
+    color: #94a3b8;
     line-height: 1.5;
+    margin: 0;
   }
 
   /* Trust Indicators / Metrics Banner */
@@ -516,7 +557,7 @@
     </div>
   </section>
 
-  <!-- 3. Categories Grid (ALL CATEGORIES WIRED AND LINKED) -->
+  <!-- 3. Categories Grid (IMAGE-ACCENTED AND WIRED) -->
   <section class="category-container">
     <div class="container">
       <div class="section-header">
@@ -526,70 +567,147 @@
       </div>
       
       <div class="category-grid">
+        <!-- 1. Trending -->
         <div class="category-card" onclick="window.location.href='/listings?category=Trending'">
-          <div class="category-icon-box"><i class="fa-solid fa-fire"></i></div>
-          <h3 class="category-title">Trending</h3>
-          <p class="category-desc">Stay in the most popular, high-demand destinations globally.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/trending_card.png" alt="Trending Stays" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-solid fa-fire"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Trending</h3>
+            <p class="category-desc">Stay in the most popular, high-demand destinations globally.</p>
+          </div>
         </div>
 
+        <!-- 2. Rooms -->
         <div class="category-card" onclick="window.location.href='/listings?category=Rooms'">
-          <div class="category-icon-box"><i class="fa-solid fa-bed"></i></div>
-          <h3 class="category-title">Rooms</h3>
-          <p class="category-desc">Find cozy private rooms, shared spaces, and boutique homestays.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/rooms_card.png" alt="Private Rooms" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-solid fa-bed"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Rooms</h3>
+            <p class="category-desc">Find cozy private rooms, shared spaces, and boutique homestays.</p>
+          </div>
         </div>
 
+        <!-- 3. Iconic Cities -->
         <div class="category-card" onclick="window.location.href='/listings?category=Iconic Cities'">
-          <div class="category-icon-box"><i class="fa-solid fa-mountain-city"></i></div>
-          <h3 class="category-title">Iconic Cities</h3>
-          <p class="category-desc">Experience culture, food, and lights in the world's major city hubs.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/cities_card.png" alt="Iconic Cities" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-solid fa-mountain-city"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Iconic Cities</h3>
+            <p class="category-desc">Experience culture, food, and lights in the world's major city hubs.</p>
+          </div>
         </div>
 
+        <!-- 4. Mountains -->
         <div class="category-card" onclick="window.location.href='/listings?category=Mountains'">
-          <div class="category-icon-box"><i class="fa-solid fa-mountain"></i></div>
-          <h3 class="category-title">Mountains</h3>
-          <p class="category-desc">Escape to cabins, chalets, and mountain retreats with panoramic peaks.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/mountains_card.png" alt="Mountain Cabins" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-solid fa-mountain"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Mountains</h3>
+            <p class="category-desc">Escape to cabins, chalets, and mountain retreats with panoramic peaks.</p>
+          </div>
         </div>
 
+        <!-- 5. Castles -->
         <div class="category-card" onclick="window.location.href='/listings?category=Castles'">
-          <div class="category-icon-box"><i class="fa-brands fa-fort-awesome"></i></div>
-          <h3 class="category-title">Castles</h3>
-          <p class="category-desc">Step back in time inside ancient fortresses and historical estates.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/castles_card.png" alt="Heritage Castles" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-brands fa-fort-awesome"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Castles</h3>
+            <p class="category-desc">Step back in time inside ancient fortresses and historical estates.</p>
+          </div>
         </div>
 
+        <!-- 6. Amazing Pools -->
         <div class="category-card" onclick="window.location.href='/listings?category=Amazing Pools'">
-          <div class="category-icon-box"><i class="fa-solid fa-person-swimming"></i></div>
-          <h3 class="category-title">Amazing Pools</h3>
-          <p class="category-desc">Dive into properties featuring top-rated infinity pools and lagoons.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/pools_card.png" alt="Resort Pools" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-solid fa-person-swimming"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Amazing Pools</h3>
+            <p class="category-desc">Dive into properties featuring top-rated infinity pools and lagoons.</p>
+          </div>
         </div>
 
+        <!-- 7. Camping -->
         <div class="category-card" onclick="window.location.href='/listings?category=Camping'">
-          <div class="category-icon-box"><i class="fa-solid fa-campground"></i></div>
-          <h3 class="category-title">Camping</h3>
-          <p class="category-desc">Reconnect with nature in luxury glamping tents and wilderness camps.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/camping_card.png" alt="Luxury Glamping" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-solid fa-campground"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Camping</h3>
+            <p class="category-desc">Reconnect with nature in luxury glamping tents and wilderness camps.</p>
+          </div>
         </div>
 
+        <!-- 8. Farms -->
         <div class="category-card" onclick="window.location.href='/listings?category=Farms'">
-          <div class="category-icon-box"><i class="fa-solid fa-cow"></i></div>
-          <h3 class="category-title">Farms</h3>
-          <p class="category-desc">Enjoy fresh air and country living in rustic farmhouses and barns.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/farms_card.png" alt="Rustic Farms" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-solid fa-cow"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Farms</h3>
+            <p class="category-desc">Enjoy fresh air and country living in rustic farmhouses and barns.</p>
+          </div>
         </div>
 
+        <!-- 9. Arctic -->
         <div class="category-card" onclick="window.location.href='/listings?category=Arctic'">
-          <div class="category-icon-box"><i class="fa-regular fa-snowflake"></i></div>
-          <h3 class="category-title">Arctic</h3>
-          <p class="category-desc">Experience snow, glaciers, and northern aurora views in freezing stays.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/arctic_card.png" alt="Igloos" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-regular fa-snowflake"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Arctic</h3>
+            <p class="category-desc">Experience snow, glaciers, and northern aurora views in freezing stays.</p>
+          </div>
         </div>
 
+        <!-- 10. Domes -->
         <div class="category-card" onclick="window.location.href='/listings?category=Domes'">
-          <div class="category-icon-box"><i class="fa-solid fa-igloo"></i></div>
-          <h3 class="category-title">Domes</h3>
-          <p class="category-desc">Sleep under the stars inside futuristic geodesic glass domes.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/domes_card.png" alt="Glass Domes" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-solid fa-igloo"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Domes</h3>
+            <p class="category-desc">Sleep under the stars inside futuristic geodesic glass domes.</p>
+          </div>
         </div>
 
+        <!-- 11. Boats -->
         <div class="category-card" onclick="window.location.href='/listings?category=Boats'">
-          <div class="category-icon-box"><i class="fa-solid fa-ship"></i></div>
-          <h3 class="category-title">Boats</h3>
-          <p class="category-desc">Set sail or stay stationary in modern houseboats and luxury yachts.</p>
+          <div class="category-image-wrapper">
+            <img src="/images/boats_card.png" alt="Houseboats & Yachts" class="category-img">
+            <div class="category-img-overlay"></div>
+            <div class="category-icon-box"><i class="fa-solid fa-ship"></i></div>
+          </div>
+          <div class="category-info">
+            <h3 class="category-title">Boats</h3>
+            <p class="category-desc">Set sail or stay stationary in modern houseboats and luxury yachts.</p>
+          </div>
         </div>
       </div>
     </div>
