@@ -1,5 +1,396 @@
 <% layout("/layouts/boilerplate") %>
-<div class="container text-center mt-5">
-  <h1>Welcome to Wanderlust</h1>
-  <p>Loading the 3D Experience...</p>
+
+<!-- Styles specific to the 3D home page -->
+<style>
+  body {
+    background-color: #0b0c10 !important;
+    overflow-x: hidden;
+  }
+  
+  /* Full screen canvas behind content */
+  #canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Overlay container to hold text and cards */
+  .hero-overlay {
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+    min-height: calc(100vh - 5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1rem;
+  }
+
+  /* Glassmorphism card for hero text */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2rem;
+    padding: 3rem;
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    margin-bottom: 3rem;
+    transform: translateY(0);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+  }
+  
+  .glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(254, 66, 77, 0.2);
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(45deg, #ffffff, #fe424d, #ff8b94);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-glow 5s linear infinite;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+  }
+
+  @keyframes gradient-glow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .hero-tagline {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2rem;
+  }
+
+  /* 3D Button style */
+  .btn-3d {
+    background: linear-gradient(135deg, #fe424d 0%, #d82c36 100%);
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 0.8rem 2.5rem;
+    border-radius: 50px;
+    border: none;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(254, 66, 77, 0.4);
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-3d::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    transition: 0.75s;
+  }
+
+  .btn-3d:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(254, 66, 77, 0.6);
+  }
+
+  .btn-3d:hover::after {
+    left: 125%;
+  }
+
+  /* Grid of 3D tilt cards */
+  .tilt-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1000px;
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .tilt-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-title {
+      font-size: 2.5rem;
+    }
+  }
+
+  /* Individual 3D card */
+  .tilt-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+    transition: transform 0.1s ease, background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .tilt-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(254, 66, 77, 0.3);
+  }
+
+  .tilt-card-icon {
+    font-size: 2.5rem;
+    color: #fe424d;
+    margin-bottom: 1rem;
+    transform: translateZ(50px);
+    transition: transform 0.3s ease;
+  }
+
+  .tilt-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    transform: translateZ(30px);
+    transition: transform 0.3s ease;
+  }
+
+  .tilt-card-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    transform: translateZ(20px);
+    transition: transform 0.3s ease;
+  }
+
+  /* Home search box styling */
+  .home-search {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    margin: 1.5rem auto 0 auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  .home-search input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .home-search input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .home-search button {
+    background: #fe424d;
+    border: none;
+    outline: none;
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+  }
+
+  .home-search button:hover {
+    background: #e3303b;
+    transform: scale(1.03);
+  }
+</style>
+
+<div id="canvas-container"></div>
+
+<div class="hero-overlay">
+  <div class="glass-card">
+    <h1 class="hero-title">Wanderlust 3D</h1>
+    <p class="hero-tagline">Step into a new dimension of travel. Discover, review, and stay in unique cabins, beachfronts, villas, and castles around the globe.</p>
+    
+    <a href="/listings" class="btn-3d">Explore Stays</a>
+    
+    <form class="home-search" action="/listings" method="GET">
+      <input type="text" placeholder="Where do you want to go?" name="search">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <div class="tilt-cards-grid">
+    <div class="tilt-card" onclick="window.location.href='/listings?category=Amazing Pools'">
+      <div class="tilt-card-icon"><i class="fa-solid fa-person-swimming"></i></div>
+      <div class="tilt-card-title">Ocean Escapes</div>
+      <div class="tilt-card-desc">Breathe in the ocean breeze and relax by premium beachfront pools.</div>
+    </div>
+    
+    <div class="tilt-card" onclick="window.location.href='/listings?category=Mountains'">
+      <div class="tilt-card-icon"><i class="fa-solid fa-mountain"></i></div>
+      <div class="tilt-card-title">Peak Retreats</div>
+      <div class="tilt-card-desc">Elevate your perspective in cozy cabins nestled high in the mountains.</div>
+    </div>
+    
+    <div class="tilt-card" onclick="window.location.href='/listings?category=Castles'">
+      <div class="tilt-card-icon"><i class="fa-brands fa-fort-awesome"></i></div>
+      <div class="tilt-card-title">Heritage Castles</div>
+      <div class="tilt-card-desc">Live like royalty in centuries-old castles loaded with history.</div>
+    </div>
+  </div>
 </div>
+
+<!-- Three.js Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // 1. Three.js Background Animation (Starfield + Floating Digital Globe)
+  const container = document.getElementById('canvas-container');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(window.devicePixelRatio);
+  container.appendChild(renderer.domElement);
+
+  camera.position.z = 8;
+
+  // Starfield particles
+  const starsGeometry = new THREE.BufferGeometry();
+  const starsCount = 1500;
+  const starPositions = new Float32Array(starsCount * 3);
+  
+  for (let i = 0; i < starsCount * 3; i += 3) {
+    starPositions[i] = (Math.random() - 0.5) * 35;
+    starPositions[i + 1] = (Math.random() - 0.5) * 35;
+    starPositions[i + 2] = (Math.random() - 0.5) * 35;
+  }
+  
+  starsGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+  const starsMaterial = new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.05,
+    transparent: true,
+    opacity: 0.8
+  });
+  
+  const stars = new THREE.Points(starsGeometry, starsMaterial);
+  scene.add(stars);
+
+  // Digital Floating Globe (Wireframe Sphere with Points)
+  const globeRadius = 2.5;
+  const globeGeometry = new THREE.SphereGeometry(globeRadius, 32, 32);
+  const globeMaterial = new THREE.PointsMaterial({
+    color: 0xfe424d,
+    size: 0.035,
+    transparent: true,
+    opacity: 0.6
+  });
+  const globe = new THREE.Points(globeGeometry, globeMaterial);
+  scene.add(globe);
+
+  // Subtle interior wireframe sphere
+  const innerGeometry = new THREE.SphereGeometry(globeRadius - 0.02, 16, 16);
+  const innerMaterial = new THREE.MeshBasicMaterial({
+    color: 0xfe424d,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.1
+  });
+  const innerGlobe = new THREE.Mesh(innerGeometry, innerMaterial);
+  globe.add(innerGlobe);
+
+  // Positioning the globe slightly offset to the right on desktop, center on mobile
+  function positionGlobe() {
+    if (window.innerWidth > 992) {
+      globe.position.x = 2.8;
+      globe.position.y = 0.5;
+    } else {
+      globe.position.x = 0;
+      globe.position.y = -1.5;
+    }
+  }
+  positionGlobe();
+
+  // Animation variables
+  let mouseX = 0, mouseY = 0;
+  let targetX = 0, targetY = 0;
+  const windowHalfX = window.innerWidth / 2;
+  const windowHalfY = window.innerHeight / 2;
+
+  document.addEventListener('mousemove', (event) => {
+    mouseX = (event.clientX - windowHalfX) / 100;
+    mouseY = (event.clientY - windowHalfY) / 100;
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    positionGlobe();
+  });
+
+  const animate = function () {
+    requestAnimationFrame(animate);
+
+    // Rotate globe
+    globe.rotation.y += 0.003;
+    globe.rotation.x += 0.001;
+
+    // Slowly rotate starfield
+    stars.rotation.y -= 0.0005;
+    stars.rotation.x -= 0.0002;
+
+    // Mouse parallax tracking
+    targetX = mouseX * 0.2;
+    targetY = mouseY * 0.2;
+    
+    globe.position.x += (targetX - (globe.position.x - (window.innerWidth > 992 ? 2.8 : 0))) * 0.05;
+    globe.position.y += (-targetY - (globe.position.y - (window.innerWidth > 992 ? 0.5 : -1.5))) * 0.05;
+
+    renderer.render(scene, camera);
+  };
+
+  animate();
+
+  // 2. Vanilla JS 3D Card Tilt Effect
+  const cards = document.querySelectorAll('.tilt-card');
+  
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left; // x coordinate within element
+      const y = e.clientY - rect.top;  // y coordinate within element
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      // Calculate rotation angles based on cursor offset from center
+      const rotateX = ((centerY - y) / centerY) * 12; // Max rotation 12deg
+      const rotateY = ((x - centerX) / centerX) * 12;
+      
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+    
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    });
+  });
+</script>
