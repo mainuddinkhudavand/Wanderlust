@@ -29,8 +29,10 @@ const initDB = async () => {
       coordinates: [77.2090, 28.6139] // Default New Delhi coordinates [lng, lat]
     }
   }));
-  await Listing.insertMany(initData.data);
+  await Listing.create(initData.data);
   console.log("data was initialized");
+  await mongoose.disconnect();
+  process.exit(0);
 };
 
 initDB();
