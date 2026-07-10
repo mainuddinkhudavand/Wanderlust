@@ -67,10 +67,6 @@ if (process.env.NODE_ENV === "production" || process.env.ATLASDB_URL) {
   sessionOptions.store = store;
 }
 
-app.get("/", (req, res) => {
-  res.render("home.ejs");
-});
-
 app.use(session(sessionOptions));
 app.use(flash());
 
@@ -97,6 +93,10 @@ app.use((req, res, next ) => {
   let registeredUser = await User.register(fakeUser, "helloworld");
   res.send(registeredUser);
 });*/
+
+app.get("/", (req, res) => {
+  res.render("home.ejs");
+});
 
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter );
