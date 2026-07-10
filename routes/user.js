@@ -30,4 +30,8 @@ router.get("/privacy", (req, res) => {
     res.render("users/privacy.ejs");
 });
 
+router.get("/terms", (req, res) => {
+    res.render("users/terms.ejs");
+});
+
 module.exports = router;
