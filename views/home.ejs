@@ -156,7 +156,7 @@
 
   .category-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 2.5rem;
     max-width: 1200px;
     margin: 0 auto;
@@ -368,6 +368,26 @@
   }
 
   @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2.6rem !important;
+      letter-spacing: -1px !important;
+    }
+    .hero-tagline {
+      font-size: 1.05rem !important;
+      margin-bottom: 2.5rem !important;
+    }
+    .section-title {
+      font-size: 2.0rem !important;
+    }
+    .metric-number {
+      font-size: 2.5rem !important;
+    }
+    .cta-title {
+      font-size: 2.0rem !important;
+    }
+    .cta-card {
+      padding: 3rem 1.5rem !important;
+    }
     .feature-row, .feature-row:nth-child(even) {
       flex-direction: column;
       gap: 2rem;
@@ -375,6 +395,19 @@
     }
     .feature-points li {
       justify-content: center;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .search-wrapper {
+      padding: 0.4rem 0.4rem 0.4rem 1.25rem !important;
+    }
+    .search-wrapper input {
+      font-size: 0.95rem !important;
+    }
+    .search-wrapper button {
+      padding: 0.7rem 1.5rem !important;
+      font-size: 0.95rem !important;
     }
   }
 
@@ -386,7 +419,7 @@
 
   .testimonial-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 2.5rem;
     max-width: 1200px;
     margin: 0 auto;
